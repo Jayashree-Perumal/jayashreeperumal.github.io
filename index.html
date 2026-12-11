@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('rv-on')}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jayashree Perumal</title>
+<meta name="claude:search" content="A personal research portfolio of a mechanical engineering student. It describes two machine condition monitoring projects (engine health from vehicle CAN bus data, motor current analysis on an injection moulding machine), a conference talk, coursework, workshop clips and contact details. It is a single scrolling page with a lavender and sage look and hand-lettered notes, like an academic or engineering portfolio site.">
+<meta name="description" content="Mechanical engineering student working on condition monitoring, signal processing and embedded sensing.">
+<meta name="theme-color" content="#F4EFE3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Caveat:wght@500..700&family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: an artist's portfolio. Waveform ribbons flow under the hero, the portrait sits in an arch, stickers and hand-lettered notes sit on top. Lavender ground, light green panels, plum for contrast. One light theme by choice. */
+:root{--bg:#F4EFE3;--paper:#FCFAF3;--lav:#DDD3EE;--lav2:#A99BC4;--lavdeep:#5B4A86;--mint:#DCE7CC;--mint2:#B3C99E;--mintdeep:#2F6B3A;--ink:#2A2340;--muted:#5F5868;--serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--hand:"Caveat","Segoe Script","Bradley Hand",cursive;--sun:#EBC12F;--amber:#D98A1A;--butter:#F3E3B0;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:96px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:600;letter-spacing:-0.025em;text-wrap:balance}
+p{margin:0}
+a{color:var(--lavdeep)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--lavdeep);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px}
+.hand{font-family:var(--hand);font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style id="motion">
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+.links a.on{background:var(--mint2)}
+.rv-on .rv{opacity:0;translate:0 30px;transition:opacity .8s var(--ease),translate .9s var(--ease),transform .2s;transition-delay:var(--d,0s)}
+.rv-on .rv.in{opacity:1;translate:0 0}
+@keyframes rise{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+.rv-on .hero .kicker,.rv-on .hero h1 .l1,.rv-on .hero h1 .l2,.rv-on .hero .tagline,.rv-on .hero .intro,.rv-on .hero .cta,.rv-on .hero .art{animation:rise .9s var(--ease) both}
+.rv-on .hero .kicker{animation-delay:.05s}
+.rv-on .hero h1 .l1{animation-delay:.15s}
+.rv-on .hero h1 .l2{animation-delay:.3s}
+.rv-on .hero .tagline{animation-delay:.5s}
+.rv-on .hero .intro{animation-delay:.65s}
+.rv-on .hero .cta{animation-delay:.8s}
+.rv-on .hero .art{animation-delay:.35s;animation-duration:1.1s}
+.work .flow li{background:var(--paper)}
+.work .lead+.flow{margin-top:16px}
+
+.fl{display:block;overflow:visible;pointer-events:none;transform-origin:50% 100%}
+@keyframes sway{0%,100%{rotate:-1.4deg}50%{rotate:1.6deg}}
+.sway{animation:sway 8s ease-in-out infinite}
+.rv-on .fl.g{scale:1 0;opacity:0;transition:scale 1.3s var(--ease),opacity .7s;transition-delay:var(--d,.2s)}
+.rv-on .fl.g.in{scale:1 1;opacity:1}
+.art .fl{position:absolute}
+.arch{position:relative;z-index:1}
+.fl-mim{z-index:0;left:-40px;top:-92px;width:128px;transform:rotate(-16deg)}
+.fl-lav{z-index:0;right:-58px;top:-34px;width:70px;transform:rotate(14deg)}
+.fl-dot{z-index:2;top:-34px;right:-28px;width:112px;transform-origin:50% 50%;animation-duration:11s}
+.sec>.wrap,.contact>.wrap{position:relative}
+.hs{position:absolute;right:14px;top:-52px;width:104px}
+.fl-contact{position:relative;justify-self:end;width:190px;margin:-6px -4px -66px 0;z-index:0}
+.contact-grid>div:first-child{position:relative;z-index:1}
+@media (min-width:900px){.hs{width:150px;top:-64px;right:20px}.fl-contact{position:absolute;right:-78px;bottom:-70px;margin:0;width:224px;z-index:2}.fl-mim{width:150px;left:-54px;top:-104px}.fl-lav{width:82px;right:-62px}.fl-dot{width:126px;top:-40px;right:-34px}}
+@media (max-width:420px){.fl-mim{left:-16px;width:108px;top:-84px}.fl-lav{right:-30px;width:56px}.fl-dot{top:-12px;right:-10px;width:84px}}
+.interests .int-grid{display:grid;gap:30px;margin-top:6px}
+.interests .lead{max-width:30em;margin-top:18px;font-family:var(--serif);font-size:1.3rem;line-height:1.45}
+.int-list{list-style:none;counter-reset:i;margin:0;padding:0;display:grid;gap:14px}
+.int-list li{counter-increment:i;display:flex;align-items:center;gap:16px;padding:16px 20px;background:var(--paper);border:2px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 var(--lav2);font-weight:600;font-size:1.05rem;line-height:1.35}
+.int-list li:nth-child(even){box-shadow:5px 5px 0 var(--mint2)}
+.int-list li::before{content:counter(i);flex:none;display:grid;place-items:center;width:34px;height:34px;border:2px solid var(--ink);border-radius:50%;background:var(--sun);font:700 15px/1 var(--sans)}
+@media (min-width:900px){.interests .int-grid{grid-template-columns:5fr 7fr;gap:64px;align-items:start}.interests .lead{margin-top:22px}.int-list{padding-top:70px}}
+.fund{margin:16px 0 4px;padding:16px 20px 18px;background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 var(--ink)}
+.fund p{margin:0;font-weight:700;font-size:15.5px;line-height:1.4}
+.fund p+p{margin-top:6px}
+.fund+.lead{margin-top:20px}
+.fund .fund-big{font:700 1.7rem/1.1 var(--serif);letter-spacing:-0.01em;margin-bottom:4px}
+</style>
+<style id="critique-additions">
+.sub{display:flex;align-items:center;gap:12px;margin:34px 0 0;font:700 clamp(1.3rem,3vw,1.6rem)/1.2 var(--serif);color:var(--ink)}
+.sub span{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--mint2);font:600 14px/1 var(--sans)}
+.sub+.rec{margin-top:10px}
+.wf{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));counter-reset:wf}
+.wf li{padding:12px 14px;border:1.5px solid var(--ink);border-radius:18px;background:rgba(255,255,255,.7);counter-increment:wf;line-height:1.35}
+.wf li::before{content:counter(wf);display:grid;place-items:center;width:24px;height:24px;margin-bottom:6px;border-radius:50%;background:var(--ink);color:var(--mint2);font:600 12px/1 var(--sans)}
+.wf b{display:block;font-weight:700;font-size:15px}
+.wf span{display:block;margin-top:2px;font-size:14px;color:var(--muted)}
+.wf-cap{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}
+.an{width:100%;border-collapse:collapse;margin:14px 0 4px;font-size:15px;line-height:1.4;background:rgba(255,255,255,.7);border:2px solid var(--ink)}
+.an th,.an td{padding:8px 10px;text-align:left;vertical-align:top;border:1.5px solid var(--ink)}
+.an th{background:var(--mint);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.prac{margin:12px 0 0}
+.prac>div{padding:8px 0;border-top:1.5px dotted var(--ink)}
+.prac dt{font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.prac dd{margin:0;font-size:15.5px;line-height:1.45}
+@media (max-width:640px){.an,.an tbody,.an tr,.an th,.an td{display:block;width:100%}.an{border:0;background:none}.an thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.an tr{margin:0 0 12px;border:2px solid var(--ink);border-radius:16px;background:rgba(255,255,255,.7);overflow:hidden}.an th,.an td{border:0;padding:6px 12px}.an tbody th{background:var(--mint);padding-top:8px;padding-bottom:8px}.an td:last-child{padding-bottom:10px;font-weight:600}}
+.st b.sm{font-size:clamp(1.5rem,5.4vw,1.9rem);letter-spacing:-0.02em}
+.st:nth-child(6){background:var(--lav)}
+.evid{display:grid;gap:16px;margin:18px 0 6px}.evid figure{margin:0;padding:10px 10px 12px;background:rgba(255,255,255,.7);border:2px solid var(--ink);border-radius:20px}.evid .shot{aspect-ratio:16/9;border-radius:12px}.evid img{display:block;width:100%;height:auto;border:2px solid var(--ink);border-radius:12px;background:#fff}.evid figcaption{margin-top:8px;font-size:14px;line-height:1.45}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="f-lavender" viewBox="0 0 80 260" overflow="visible"><path d="M40 258C41 210 39 150 40 24" fill="none" stroke="#4C7F52" stroke-width="2.4" stroke-linecap="round"/><path d="M40 252C27 240 20 218 24 196C33 209 40 230 40 252Z" fill="#4C7F52"/><path d="M41 250C53 238 60 216 57 198C48 210 41 228 41 250Z" fill="#3F6E47"/><ellipse cx="33.3" cy="37.2" rx="4.8" ry="8.8" fill="#8F7DBA" transform="rotate(-40.8 33.3 34.0)"/><ellipse cx="47.5" cy="37.7" rx="4.8" ry="8.8" fill="#A99BC4" transform="rotate(40.8 47.5 34.0)"/><ellipse cx="34.7" cy="52.3" rx="4.8" ry="8.8" fill="#A99BC4" transform="rotate(-35.3 34.7 48.5)"/><ellipse cx="46.8" cy="49.0" rx="4.8" ry="8.8" fill="#7B69A8" transform="rotate(44.0 46.8 48.5)"/><ellipse cx="33.7" cy="65.2" rx="4.8" ry="8.8" fill="#7B69A8" transform="rotate(-30.9 33.7 63.0)"/><ellipse cx="46.6" cy="63.9" rx="4.8" ry="8.8" fill="#B7AAD3" transform="rotate(26.3 46.6 63.0)"/><ellipse cx="34.1" cy="80.6" rx="4.8" ry="8.8" fill="#B7AAD3" transform="rotate(-44.3 34.1 77.5)"/><ellipse cx="45.6" cy="78.1" rx="4.8" ry="8.8" fill="#8F7DBA" transform="rotate(41.9 45.6 77.5)"/><ellipse cx="33.3" cy="92.0" rx="4.8" ry="8.8" fill="#8F7DBA" transform="rotate(-28.5 33.3 92.0)"/><ellipse cx="47.3" cy="92.9" rx="4.8" ry="8.8" fill="#A99BC4" transform="rotate(30.2 47.3 92.0)"/><ellipse cx="32.4" cy="107.7" rx="4.8" ry="8.8" fill="#A99BC4" transform="rotate(-43.4 32.4 106.5)"/><ellipse cx="47.5" cy="109.2" rx="4.8" ry="8.8" fill="#7B69A8" transform="rotate(36.8 47.5 106.5)"/><ellipse cx="34.3" cy="123.8" rx="4.8" ry="8.8" fill="#7B69A8" transform="rotate(-44.8 34.3 121.0)"/><ellipse cx="47.5" cy="122.2" rx="4.8" ry="8.8" fill="#B7AAD3" transform="rotate(43.9 47.5 121.0)"/><ellipse cx="33.9" cy="136.1" rx="4.8" ry="8.8" fill="#B7AAD3" transform="rotate(-29.3 33.9 135.5)"/><ellipse cx="45.4" cy="137.9" rx="4.8" ry="8.8" fill="#8F7DBA" transform="rotate(32.0 45.4 135.5)"/><ellipse cx="34.8" cy="151.4" rx="4.8" ry="8.8" fill="#8F7DBA" transform="rotate(-39.6 34.8 150.0)"/><ellipse cx="45.9" cy="151.9" rx="4.8" ry="8.8" fill="#A99BC4" transform="rotate(42.4 45.9 150.0)"/><ellipse cx="34.0" cy="167.3" rx="4.8" ry="8.8" fill="#A99BC4" transform="rotate(-35.6 34.0 164.5)"/><ellipse cx="45.3" cy="164.6" rx="4.8" ry="8.8" fill="#7B69A8" transform="rotate(45.5 45.3 164.5)"/><ellipse cx="33.0" cy="179.1" rx="4.8" ry="8.8" fill="#7B69A8" transform="rotate(-42.9 33.0 179.0)"/><ellipse cx="47.1" cy="181.3" rx="4.8" ry="8.8" fill="#B7AAD3" transform="rotate(33.3 47.1 179.0)"/><ellipse cx="40" cy="17" rx="4.6" ry="9" fill="#8F7DBA"/></symbol><symbol id="f-mimosa" viewBox="0 0 140 220" overflow="visible"><path d="M70 218C68 160 60 90 56 24" fill="none" stroke="#4C7F52" stroke-width="1.8" stroke-linecap="round"/><path d="M66 150C80 120 104 90 118 52" fill="none" stroke="#4C7F52" stroke-width="1.8" stroke-linecap="round"/><path d="M64 122C50 98 30 80 20 54" fill="none" stroke="#4C7F52" stroke-width="1.8" stroke-linecap="round"/><path d="M68 182C88 162 110 150 124 118" fill="none" stroke="#4C7F52" stroke-width="1.8" stroke-linecap="round"/><circle cx="56.6" cy="109.6" r="3.4" fill="#E3A91A"/><circle cx="59.4" cy="118.5" r="3.8" fill="#DDA21C"/><circle cx="60.9" cy="114.4" r="4.5" fill="#DDA21C"/><circle cx="63.1" cy="72.7" r="3.7" fill="#F3D45E"/><circle cx="66.2" cy="61.4" r="3.5" fill="#F3D45E"/><circle cx="56.9" cy="62.3" r="5.0" fill="#F3D45E"/><circle cx="59.8" cy="65.0" r="6.4" fill="#F3D45E"/><circle cx="62.6" cy="26.8" r="4.4" fill="#F3D45E"/><circle cx="48.6" cy="14.1" r="6.6" fill="#DDA21C"/><circle cx="61.3" cy="20.6" r="3.5" fill="#F3D45E"/><circle cx="54.3" cy="14.2" r="4.9" fill="#EBC12F"/><circle cx="52.4" cy="17.6" r="6.0" fill="#E3A91A"/><circle cx="62.3" cy="15.3" r="5.4" fill="#DDA21C"/><circle cx="46.3" cy="22.3" r="4.6" fill="#E3A91A"/><circle cx="101.8" cy="104.1" r="4.9" fill="#DDA21C"/><circle cx="97.5" cy="96.6" r="6.5" fill="#F3D45E"/><circle cx="93.5" cy="94.2" r="4.3" fill="#DDA21C"/><circle cx="108.0" cy="70.9" r="6.0" fill="#DDA21C"/><circle cx="102.4" cy="75.9" r="6.2" fill="#F3D45E"/><circle cx="112.2" cy="73.7" r="3.6" fill="#EBC12F"/><circle cx="105.3" cy="79.3" r="5.8" fill="#F3D45E"/><circle cx="112.8" cy="62.6" r="6.1" fill="#F3D45E"/><circle cx="114.5" cy="44.9" r="6.5" fill="#EBC12F"/><circle cx="124.0" cy="48.2" r="4.9" fill="#F3D45E"/><circle cx="125.0" cy="55.2" r="4.9" fill="#F3D45E"/><circle cx="121.2" cy="57.2" r="4.5" fill="#DDA21C"/><circle cx="125.5" cy="60.1" r="4.5" fill="#DDA21C"/><circle cx="128.0" cy="52.4" r="6.5" fill="#E3A91A"/><circle cx="36.2" cy="90.5" r="4.0" fill="#F3D45E"/><circle cx="41.2" cy="88.7" r="5.6" fill="#E3A91A"/><circle cx="44.2" cy="85.7" r="5.4" fill="#DDA21C"/><circle cx="28.7" cy="76.0" r="4.4" fill="#F3D45E"/><circle cx="20.3" cy="64.7" r="5.7" fill="#DDA21C"/><circle cx="22.8" cy="74.3" r="5.4" fill="#E3A91A"/><circle cx="20.6" cy="69.7" r="5.4" fill="#E3A91A"/><circle cx="28.6" cy="45.4" r="3.9" fill="#E3A91A"/><circle cx="21.1" cy="52.1" r="4.9" fill="#F3D45E"/><circle cx="22.5" cy="56.0" r="4.6" fill="#E3A91A"/><circle cx="17.2" cy="50.7" r="5.7" fill="#F3D45E"/><circle cx="28.1" cy="58.2" r="6.1" fill="#F3D45E"/><circle cx="21.1" cy="49.6" r="6.5" fill="#F3D45E"/><circle cx="16.5" cy="55.8" r="5.1" fill="#F3D45E"/><circle cx="100.0" cy="156.0" r="6.0" fill="#F3D45E"/><circle cx="96.3" cy="150.0" r="4.9" fill="#DDA21C"/><circle cx="107.7" cy="153.1" r="6.5" fill="#F3D45E"/><circle cx="116.3" cy="134.6" r="6.0" fill="#F3D45E"/><circle cx="115.5" cy="130.8" r="5.2" fill="#DDA21C"/><circle cx="121.3" cy="136.4" r="4.8" fill="#DDA21C"/><circle cx="111.8" cy="143.9" r="6.5" fill="#E3A91A"/><circle cx="118.7" cy="128.6" r="5.3" fill="#DDA21C"/><circle cx="113.4" cy="127.8" r="4.2" fill="#F3D45E"/><circle cx="119.3" cy="117.5" r="5.0" fill="#EBC12F"/><circle cx="134.1" cy="112.4" r="5.5" fill="#EBC12F"/><circle cx="131.2" cy="107.3" r="5.9" fill="#F3D45E"/><circle cx="123.4" cy="107.8" r="4.2" fill="#DDA21C"/><circle cx="116.4" cy="128.8" r="4.3" fill="#F3D45E"/><ellipse cx="70.9" cy="125.2" rx="2.4" ry="9" fill="#3F6E47" transform="rotate(50 70.9 125.2)"/><ellipse cx="56.5" cy="121.1" rx="2.4" ry="9" fill="#3F6E47" transform="rotate(-50 56.5 121.1)"/><ellipse cx="62.1" cy="197.9" rx="2.4" ry="9" fill="#3F6E47" transform="rotate(-50 62.1 197.9)"/><ellipse cx="73.3" cy="155.2" rx="2.4" ry="9" fill="#3F6E47" transform="rotate(50 73.3 155.2)"/><ellipse cx="55.2" cy="105.9" rx="2.4" ry="9" fill="#3F6E47" transform="rotate(-50 55.2 105.9)"/><ellipse cx="71.2" cy="129.6" rx="2.4" ry="9" fill="#3F6E47" transform="rotate(50 71.2 129.6)"/><ellipse cx="54.3" cy="95.0" rx="2.4" ry="9" fill="#3F6E47" transform="rotate(-50 54.3 95.0)"/><ellipse cx="75.9" cy="195.0" rx="2.4" ry="9" fill="#3F6E47" transform="rotate(50 75.9 195.0)"/><ellipse cx="56.0" cy="115.5" rx="2.4" ry="9" fill="#3F6E47" transform="rotate(-50 56.0 115.5)"/><ellipse cx="51.6" cy="61.9" rx="2.4" ry="9" fill="#3F6E47" transform="rotate(-50 51.6 61.9)"/></symbol><symbol id="f-rose" viewBox="0 0 120 120" overflow="visible"><ellipse cx="86.0" cy="60.0" rx="19" ry="27" fill="var(--c1,#E3A91A)" stroke="rgba(42,35,64,.5)" stroke-width="1.1" transform="rotate(90.0 86.0 60.0)"/><ellipse cx="79.9" cy="76.7" rx="19" ry="27" fill="var(--c1,#E3A91A)" stroke="rgba(42,35,64,.5)" stroke-width="1.1" transform="rotate(130.0 79.9 76.7)"/><ellipse cx="64.5" cy="85.6" rx="19" ry="27" fill="var(--c1,#E3A91A)" stroke="rgba(42,35,64,.5)" stroke-width="1.1" transform="rotate(170.0 64.5 85.6)"/><ellipse cx="47.0" cy="82.5" rx="19" ry="27" fill="var(--c1,#E3A91A)" stroke="rgba(42,35,64,.5)" stroke-width="1.1" transform="rotate(210.0 47.0 82.5)"/><ellipse cx="35.6" cy="68.9" rx="19" ry="27" fill="var(--c1,#E3A91A)" stroke="rgba(42,35,64,.5)" stroke-width="1.1" transform="rotate(250.0 35.6 68.9)"/><ellipse cx="35.6" cy="51.1" rx="19" ry="27" fill="var(--c1,#E3A91A)" stroke="rgba(42,35,64,.5)" stroke-width="1.1" transform="rotate(290.0 35.6 51.1)"/><ellipse cx="47.0" cy="37.5" rx="19" ry="27" fill="var(--c1,#E3A91A)" stroke="rgba(42,35,64,.5)" stroke-width="1.1" transform="rotate(330.0 47.0 37.5)"/><ellipse cx="64.5" cy="34.4" rx="19" ry="27" fill="var(--c1,#E3A91A)" stroke="rgba(42,35,64,.5)" stroke-width="1.1" transform="rotate(370.0 64.5 34.4)"/><ellipse cx="79.9" cy="43.3" rx="19" ry="27" fill="var(--c1,#E3A91A)" stroke="rgba(42,35,64,.5)" stroke-width="1.1" transform="rotate(410.0 79.9 43.3)"/><ellipse cx="75.7" cy="63.3" rx="14" ry="20" fill="var(--c2,#E3A91A)" stroke="rgba(42,35,64,.5)" stroke-width="1.1" transform="rotate(102.0 75.7 63.3)"/><ellipse cx="67.2" cy="74.3" rx="14" ry="20" fill="var(--c2,#E3A91A)" stroke="rgba(42,35,64,.5)" stroke-width="1.1" transform="rotate(153.4 67.2 74.3)"/><ellipse cx="53.3" cy="74.5" rx="14" ry="20" fill="var(--c2,#E3A91A)" stroke="rgba(42,35,64,.5)" stroke-width="1.1" transform="rotate(204.9 53.3 74.5)"/><ellipse cx="44.5" cy="63.8" rx="14" ry="20" fill="var(--c2,#E3A91A)" stroke="rgba(42,35,64,.5)" stroke-width="1.1" transform="rotate(256.3 44.5 63.8)"/><ellipse cx="47.3" cy="50.2" rx="14" ry="20" fill="var(--c2,#E3A91A)" stroke="rgba(42,35,64,.5)" stroke-width="1.1" transform="rotate(307.7 47.3 50.2)"/><ellipse cx="59.8" cy="44.0" rx="14" ry="20" fill="var(--c2,#E3A91A)" stroke="rgba(42,35,64,.5)" stroke-width="1.1" transform="rotate(359.1 59.8 44.0)"/><ellipse cx="72.4" cy="49.8" rx="14" ry="20" fill="var(--c2,#E3A91A)" stroke="rgba(42,35,64,.5)" stroke-width="1.1" transform="rotate(410.6 72.4 49.8)"/><ellipse cx="66.9" cy="64.0" rx="9" ry="13" fill="var(--c3,#E3A91A)" stroke="rgba(42,35,64,.5)" stroke-width="1.1" transform="rotate(120.0 66.9 64.0)"/><ellipse cx="58.3" cy="67.8" rx="9" ry="13" fill="var(--c3,#E3A91A)" stroke="rgba(42,35,64,.5)" stroke-width="1.1" transform="rotate(192.0 58.3 67.8)"/><ellipse cx="52.0" cy="60.8" rx="9" ry="13" fill="var(--c3,#E3A91A)" stroke="rgba(42,35,64,.5)" stroke-width="1.1" transform="rotate(264.0 52.0 60.8)"/><ellipse cx="56.7" cy="52.7" rx="9" ry="13" fill="var(--c3,#E3A91A)" stroke="rgba(42,35,64,.5)" stroke-width="1.1" transform="rotate(336.0 56.7 52.7)"/><ellipse cx="65.9" cy="54.6" rx="9" ry="13" fill="var(--c3,#E3A91A)" stroke="rgba(42,35,64,.5)" stroke-width="1.1" transform="rotate(408.0 65.9 54.6)"/><circle cx="60" cy="60" r="6" fill="var(--c4,#C97F14)"/></symbol><symbol id="f-leaf" viewBox="0 0 120 240" overflow="visible"><path d="M60 238C72 170 48 90 62 22" fill="none" stroke="#3F6E47" stroke-width="2.2" stroke-linecap="round"/><g transform="rotate(-32 64 208)"><ellipse cx="47.8" cy="208" rx="17.1" ry="14.0" fill="#B3C99E" stroke="#8FAE86" stroke-width="1"/><path d="M64 208L33.4 208" stroke="#8FAE86" stroke-width="1"/></g><g transform="rotate(32 56 184)"><ellipse cx="71.3" cy="184" rx="16.1" ry="13.3" fill="#B3C99E" stroke="#8FAE86" stroke-width="1"/><path d="M56 184L84.9 184" stroke="#8FAE86" stroke-width="1"/></g><g transform="rotate(-32 66 160)"><ellipse cx="51.6" cy="160" rx="15.2" ry="12.5" fill="#B3C99E" stroke="#8FAE86" stroke-width="1"/><path d="M66 160L38.8 160" stroke="#8FAE86" stroke-width="1"/></g><g transform="rotate(32 54 134)"><ellipse cx="67.5" cy="134" rx="14.2" ry="11.7" fill="#B3C99E" stroke="#8FAE86" stroke-width="1"/><path d="M54 134L79.5 134" stroke="#8FAE86" stroke-width="1"/></g><g transform="rotate(-32 64 108)"><ellipse cx="51.4" cy="108" rx="13.3" ry="10.9" fill="#B3C99E" stroke="#8FAE86" stroke-width="1"/><path d="M64 108L40.2 108" stroke="#8FAE86" stroke-width="1"/></g><g transform="rotate(32 56 82)"><ellipse cx="66.8" cy="82" rx="11.4" ry="9.4" fill="#B3C99E" stroke="#8FAE86" stroke-width="1"/><path d="M56 82L76.4 82" stroke="#8FAE86" stroke-width="1"/></g><g transform="rotate(-32 62 58)"><ellipse cx="53.0" cy="58" rx="9.5" ry="7.8" fill="#B3C99E" stroke="#8FAE86" stroke-width="1"/><path d="M62 58L45.0 58" stroke="#8FAE86" stroke-width="1"/></g><g transform="rotate(0 60 30)"><ellipse cx="60.0" cy="30" rx="8.5" ry="7.0" fill="#B3C99E" stroke="#8FAE86" stroke-width="1"/><path d="M60 30L60.0 30" stroke="#8FAE86" stroke-width="1"/></g></symbol><symbol id="f-rosemary" viewBox="0 0 80 240" overflow="visible"><path d="M40 238C42 170 38 100 40 12" fill="none" stroke="#3F6E47" stroke-width="2" stroke-linecap="round"/><ellipse cx="32" cy="30" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(-55 32 30)"/><ellipse cx="48" cy="30" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(55 48 30)"/><ellipse cx="32" cy="38" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(-55 32 38)"/><ellipse cx="48" cy="38" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(55 48 38)"/><ellipse cx="32" cy="46" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(-55 32 46)"/><ellipse cx="48" cy="46" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(55 48 46)"/><ellipse cx="32" cy="54" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(-55 32 54)"/><ellipse cx="48" cy="54" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(55 48 54)"/><ellipse cx="32" cy="62" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(-55 32 62)"/><ellipse cx="48" cy="62" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(55 48 62)"/><ellipse cx="32" cy="70" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(-55 32 70)"/><ellipse cx="48" cy="70" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(55 48 70)"/><ellipse cx="32" cy="78" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(-55 32 78)"/><ellipse cx="48" cy="78" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(55 48 78)"/><ellipse cx="32" cy="86" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(-55 32 86)"/><ellipse cx="48" cy="86" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(55 48 86)"/><ellipse cx="32" cy="94" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(-55 32 94)"/><ellipse cx="48" cy="94" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(55 48 94)"/><ellipse cx="32" cy="102" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(-55 32 102)"/><ellipse cx="48" cy="102" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(55 48 102)"/><ellipse cx="32" cy="110" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(-55 32 110)"/><ellipse cx="48" cy="110" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(55 48 110)"/><ellipse cx="32" cy="118" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(-55 32 118)"/><ellipse cx="48" cy="118" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(55 48 118)"/><ellipse cx="32" cy="126" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(-55 32 126)"/><ellipse cx="48" cy="126" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(55 48 126)"/><ellipse cx="32" cy="134" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(-55 32 134)"/><ellipse cx="48" cy="134" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(55 48 134)"/><ellipse cx="32" cy="142" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(-55 32 142)"/><ellipse cx="48" cy="142" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(55 48 142)"/><ellipse cx="32" cy="150" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(-55 32 150)"/><ellipse cx="48" cy="150" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(55 48 150)"/><ellipse cx="32" cy="158" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(-55 32 158)"/><ellipse cx="48" cy="158" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(55 48 158)"/><ellipse cx="32" cy="166" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(-55 32 166)"/><ellipse cx="48" cy="166" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(55 48 166)"/><ellipse cx="32" cy="174" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(-55 32 174)"/><ellipse cx="48" cy="174" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(55 48 174)"/><ellipse cx="32" cy="182" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(-55 32 182)"/><ellipse cx="48" cy="182" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(55 48 182)"/><ellipse cx="32" cy="190" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(-55 32 190)"/><ellipse cx="48" cy="190" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(55 48 190)"/><ellipse cx="32" cy="198" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(-55 32 198)"/><ellipse cx="48" cy="198" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(55 48 198)"/><ellipse cx="32" cy="206" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(-55 32 206)"/><ellipse cx="48" cy="206" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(55 48 206)"/><ellipse cx="32" cy="214" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(-55 32 214)"/><ellipse cx="48" cy="214" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(55 48 214)"/><ellipse cx="32" cy="222" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(-55 32 222)"/><ellipse cx="48" cy="222" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(55 48 222)"/><ellipse cx="32" cy="230" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(-55 32 230)"/><ellipse cx="48" cy="230" rx="1.8" ry="11" fill="#3F6E47" transform="rotate(55 48 230)"/></symbol><symbol id="f-bouquet" viewBox="0 0 360 400" overflow="visible"><g transform="translate(180 392) rotate(-27)"><use href="#f-leaf" x="-75.0" y="-300" width="150" height="300"/></g><g transform="translate(180 392) rotate(25)"><use href="#f-leaf" x="-70.0" y="-280" width="140" height="280"/></g><g transform="translate(180 392) rotate(11)"><use href="#f-rosemary" x="-35.0" y="-210" width="70" height="210"/></g><g transform="translate(180 392) rotate(-40)"><use href="#f-mimosa" x="-75.0" y="-235" width="150" height="235"/></g><g transform="translate(180 392) rotate(36)"><use href="#f-mimosa" x="-70.0" y="-220" width="140" height="220"/></g><g transform="translate(180 392) rotate(-12)"><use href="#f-lavender" x="-35.0" y="-227" width="70" height="227"/></g><g transform="translate(180 392) rotate(8)"><use href="#f-lavender" x="-34.0" y="-220" width="68" height="220"/></g><g transform="translate(180 392) rotate(22)"><use href="#f-lavender" x="-32.0" y="-205" width="64" height="205"/></g><path d="M180 392C176 340 138 270 118 196" fill="none" stroke="#4C7F52" stroke-width="3.2" stroke-linecap="round"/><path d="M180 392C176 340 256 270 236 170" fill="none" stroke="#4C7F52" stroke-width="3.2" stroke-linecap="round"/><path d="M180 392C176 340 192 270 172 128" fill="none" stroke="#4C7F52" stroke-width="3.2" stroke-linecap="round"/><use href="#f-rose" x="66" y="124" width="104" height="104" style="--c1:#E3A91A;--c2:#EBC12F;--c3:#F3D45E;--c4:#C97F14"/><use href="#f-rose" x="187" y="101" width="98" height="98" style="--c1:#F6EFD9;--c2:#FBF6E6;--c3:#F1E3B8;--c4:#E3C76F"/><use href="#f-rose" x="134" y="70" width="76" height="76" style="--c1:#D98A1A;--c2:#E3A91A;--c3:#EBC12F;--c4:#B9700F"/><path d="M156 372Q180 360 204 372L200 390Q180 381 160 390Z" fill="#D98A1A" stroke="rgba(42,35,64,.6)" stroke-width="1.2"/></symbol><symbol id="f-pair" viewBox="0 0 160 130" overflow="visible"><g transform="translate(60 124) rotate(58)"><use href="#f-lavender" x="-20.0" y="-130" width="40" height="130"/></g><g transform="translate(60 124) rotate(22)"><use href="#f-mimosa" x="-39.0" y="-122" width="78" height="122"/></g><g transform="translate(60 124) rotate(-30)"><use href="#f-leaf" x="-31.0" y="-124" width="62" height="124"/></g><use href="#f-rose" x="84" y="26" width="46" height="46" style="--c1:#E3A91A;--c2:#EBC12F;--c3:#F3D45E;--c4:#C97F14"/></symbol></defs></svg>
+
+<style>
+.skip{position:absolute;left:12px;top:-64px;z-index:50;background:var(--mint2);color:var(--ink);padding:10px 16px;border:2px solid var(--ink);border-radius:999px;font-weight:600}
+.skip:focus{top:10px}
+.top{position:sticky;top:10px;z-index:40;padding-inline:12px;margin-bottom:-66px}
+.pill{max-width:860px;margin:10px auto 0;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 6px;background:rgba(244,239,227,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:2px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--mint2)}
+.logo{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--mint2);font:italic 600 19px/1 var(--serif);text-decoration:none}
+.links{display:flex;gap:2px;overflow-x:auto;min-width:0;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;padding:10px 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.links a:hover{background:var(--mint)}
+@media (max-width:700px){.links{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:22px}}
+</style>
+<a class="skip" href="#profile">Skip to content</a>
+<header class="top">
+  <nav class="pill" aria-label="Sections">
+    <a class="logo" href="#top" aria-label="Jayashree Perumal, back to top">JP</a>
+    <div class="links">
+      <a href="#profile">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#research">Research</a>
+      <a href="#coursework">Courses</a>
+      <a href="#workshop">Workshop</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;padding-block:110px 290px}
+#flow{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero-grid{position:relative;z-index:1;display:grid;gap:40px}
+.kicker{font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.hero h1{margin-top:14px;font-size:clamp(3.6rem,17vw,5.6rem);font-weight:700;line-height:.88;letter-spacing:-0.04em}
+.hero h1 span{display:block}
+.hero h1 .l2{margin-left:.45em;font-style:italic;font-weight:500;color:var(--lavdeep)}
+.tagline{position:relative;display:inline-block;margin-top:26px;font:italic 500 clamp(1.7rem,5vw,2.2rem)/1.15 var(--serif);color:var(--lavdeep)}
+.tagline svg{position:absolute;left:0;bottom:-10px;width:100%;height:12px}
+.intro{margin-top:26px;max-width:32em;color:var(--muted);font-size:1.1rem}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);box-shadow:4px 4px 0 var(--ink);font:600 16px/1 var(--sans);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.primary{background:var(--sun)}
+.art{position:relative;width:100%;max-width:420px;justify-self:center;margin:0 14px 24px 0}
+.arch{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;border:2px solid var(--ink);border-radius:999px 999px 30px 30px;background:var(--lav);box-shadow:12px 12px 0 var(--mint2),12px 12px 0 2px var(--ink)}
+.dot{position:absolute;top:-20px;right:-16px;z-index:2;width:92px;aspect-ratio:1;border-radius:50%;background:var(--lav2);border:2px solid var(--ink)}
+.dot::after{content:"";position:absolute;inset:22px;border-radius:50%;background:var(--ink)}
+.seal{position:absolute;left:-8px;bottom:12px;z-index:2;width:128px;height:128px;overflow:visible}
+.seal .ring{transform-box:fill-box;transform-origin:center;animation:spin 28s linear infinite}
+.seal text{font:600 12.5px var(--sans);letter-spacing:.04em;fill:var(--ink)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (min-width:900px){.hero{padding-block:120px 280px}.hero-grid{grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}.hero h1{font-size:clamp(4.6rem,9vw,7rem)}.art{margin-right:20px}.seal{left:-30px}}
+/* photo: round, passport-style crop, top-right, yellow frame */
+.hero-grid{gap:28px}
+.art{order:-1;width:210px;max-width:210px;justify-self:end;margin:6px 14px 4px 0}
+.arch{box-sizing:border-box;aspect-ratio:1;width:100%;height:auto;object-fit:cover;object-position:50% 50%;border-radius:50%;border:8px solid var(--sun);background:var(--sun);box-shadow:inset 0 0 0 2px var(--ink),0 0 0 2px var(--ink),7px 7px 0 var(--lav2),7px 7px 0 2px var(--ink)}
+@media (min-width:700px){.hero-grid{grid-template-columns:minmax(0,1fr) 240px;gap:40px;align-items:start}.art{order:0;width:240px;max-width:240px;justify-self:end;margin:30px 10px 0 0}}@media (min-width:700px) and (max-width:899px){.hero h1{font-size:4.4rem}}
+@media (min-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr) 340px;gap:56px}.art{width:340px;max-width:340px;margin:34px 18px 0 0}.arch{border-width:10px;box-shadow:inset 0 0 0 2px var(--ink),0 0 0 2px var(--ink),10px 10px 0 var(--lav2),10px 10px 0 2px var(--ink)}}
+/* record blocks and coursework */
+.guide{margin:14px 0 0;max-width:38em;font-size:1.05rem;line-height:1.55;color:var(--muted)}
+.rec{margin:26px 0 0}
+.rec>div{display:grid;gap:4px;padding:16px 0 10px;border-top:2px dashed var(--lav2)}
+.rec dt{font:700 1.75rem/1 var(--hand);color:var(--lavdeep)}
+.rec dd{margin:0}
+.rec .points{margin:0}
+.rec .points li{padding:4px 0 4px 24px}
+.rec .points li::before{top:.95em}
+@media (min-width:700px){.rec>div{grid-template-columns:150px minmax(0,1fr);gap:20px}.rec dt{padding-top:2px}}
+.cw .sk:nth-child(4){background:var(--mint)}
+.cw .sk:nth-child(3){background:var(--lav)}
+.cw .sk:nth-child(2){background:var(--mint)}
+.cw .sk:nth-child(1){background:var(--paper)}
+.cw .sk:nth-child(1) h3,.cw .sk:nth-child(3) h3{color:var(--lavdeep)}
+.cw .sk:nth-child(2) h3,.cw .sk:nth-child(4) h3{color:var(--mintdeep)}
+@media (min-width:760px){.cw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main>
+<section id="top" class="hero">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">Mechanical engineering student &middot; Tainan, Taiwan</p>
+      <h1><span class="l1">Jayashree</span><span class="l2">Perumal</span></h1>
+      <p class="tagline">I build systems to understand machine health.
+        <svg viewBox="0 0 204 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 L202 6" fill="none" stroke="#2F6B3A" stroke-width="3" stroke-linecap="round"/></svg>
+      </p>
+      <p class="intro">I'm a Mechanical Engineering student with a minor in Electrical Engineering at Kun Shan University, Taiwan. My research focuses on industrial machine condition monitoring through embedded sensing, data acquisition, signal processing and physics-informed health assessment. Individually awarded an NSTC College Student Research Project grant to conduct research on motor-current-based lubrication condition monitoring.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See my projects &rarr;</a>
+        <a class="btn" href="Jayashree_Perumal_CV.pdf" download>Download CV</a>
+        <a class="btn" href="#contact">Say hello</a>
+      </div>
+    </div>
+    <figure class="art">
+      <img class="arch" src="photo-portrait.jpg" width="560" height="560" alt="Portrait of Jayashree Perumal">
+    </figure>
+  </div>
+</section>
+
+<style>
+.strip-wrap{position:relative;z-index:3;overflow:hidden;padding-block:30px;margin-top:-34px}
+.tilt{width:100%;background:var(--ink);border-block:2px solid var(--ink);overflow:hidden}
+.track{display:flex;width:max-content;animation:slide 50s linear infinite}
+.track span{display:flex;align-items:center;gap:28px;padding:16px 28px 16px 0;white-space:nowrap;color:var(--bg);font:italic 500 1.7rem/1 var(--serif)}
+.track span::after{content:"";flex:none;width:26px;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23EBC12F'%3E%3Ccircle cx='12' cy='5.5' r='4.6'/%3E%3Ccircle cx='18.3' cy='10' r='4.6'/%3E%3Ccircle cx='15.9' cy='17.4' r='4.6'/%3E%3Ccircle cx='8.1' cy='17.4' r='4.6'/%3E%3Ccircle cx='5.7' cy='10' r='4.6'/%3E%3C/g%3E%3Ccircle cx='12' cy='12' r='3.4' fill='%23D98A1A'/%3E%3C/svg%3E") center/contain no-repeat}
+@keyframes slide{to{transform:translateX(-50%)}}
+</style>
+<div class="strip-wrap" aria-hidden="true">
+  <div class="tilt"><div class="track">
+    <span>Condition monitoring</span><span>Signal processing</span><span>Embedded sensing</span><span>SAE J1939</span><span>Health Index</span><span>Motor current</span><span>Empirical mode decomposition</span><span>Raspberry Pi 5</span><span>PCB design</span><span>Predictive maintenance</span>
+    <span>Condition monitoring</span><span>Signal processing</span><span>Embedded sensing</span><span>SAE J1939</span><span>Health Index</span><span>Motor current</span><span>Empirical mode decomposition</span><span>Raspberry Pi 5</span><span>PCB design</span><span>Predictive maintenance</span>
+  </div></div>
+</div>
+
+<style>
+.sec{padding-block:88px}
+.sec h2{font-size:clamp(2.8rem,9vw,6rem);line-height:.95;letter-spacing:-0.035em}
+.sec h2 em{font-weight:500;color:var(--lavdeep)}
+.h-note{margin-top:10px;font-size:1.7rem;line-height:1;color:var(--lavdeep)}
+.about{display:grid;gap:44px;margin-top:36px}
+.bio{font-family:var(--serif);font-size:1.45rem;line-height:1.45;font-weight:400;max-width:26em}
+.stickers{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;list-style:none;margin:0;padding:0 0 14px}
+.st{width:clamp(138px,40vw,176px);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;border:2px solid var(--ink);border-radius:28px;box-shadow:5px 5px 0 var(--ink);transition:transform .2s}
+.st:hover{transform:scale(1.03)}
+.st b{font:700 clamp(2.5rem,9vw,3.4rem)/1 var(--serif);letter-spacing:-0.03em}
+.st span{margin-top:6px;font-size:13px;line-height:1.3;font-weight:600}
+.st:nth-child(1){background:var(--lav)}
+.st:nth-child(2){background:var(--mint2)}
+.st:nth-child(3){background:var(--paper)}
+.st:nth-child(4){background:var(--sun)}
+.st:nth-child(5){background:var(--butter)}
+.facts{margin-top:32px;padding:24px 24px 14px;background:var(--paper);border:2px dashed var(--ink);border-radius:30px}
+.facts h3{font:700 1.9rem/1 var(--hand);color:var(--lavdeep);letter-spacing:0;margin-bottom:8px}
+.facts dl{margin:0}
+.facts dl>div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;padding:10px 0;border-top:1.5px dotted var(--ink)}
+.facts dt{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding-top:3px;color:var(--muted)}
+.facts dd{margin:0}
+@media (min-width:900px){.about{grid-template-columns:1.05fr .95fr;gap:64px;align-items:start}.stickers{padding-top:10px}}
+@media (max-width:520px){.facts dl>div{grid-template-columns:1fr;gap:2px}}
+</style>
+<section id="profile" class="sec">
+  <div class="wrap">
+    <svg class="fl hs g sway" viewBox="0 0 160 130" aria-hidden="true" focusable="false"><use href="#f-pair"/></svg>
+    <h2>Hello, <em>I'm Jayashree.</em></h2>
+    <div class="about">
+      <div>
+        <p class="bio">I'm a final-year Mechanical Engineering student with a minor in Electrical Engineering at Kun Shan University, Taiwan. My work is machine condition monitoring, with embedded sensing and signal processing. I lead a three-person research team, and I'm looking for a research-based Master's in this area.</p>
+        <div class="facts">
+          <h3>the short version</h3>
+          <dl>
+            <div><dt>Degree</dt><dd>Mechanical Engineering, minor in Electrical Engineering</dd></div>
+            <div><dt>University</dt><dd>Kun Shan University, Tainan &middot; expected June 2027</dd></div>
+            <div><dt>English</dt><dd>IELTS Academic 7.5, test date 1 Nov 2026 &middot; no band below 6.5</dd></div>
+            <div><dt>Focus</dt><dd>Signal processing &middot; condition monitoring &middot; embedded sensing</dd></div>
+            <div><dt>Languages</dt><dd>Tamil &middot; English &middot; Chinese</dd></div>
+            <div><dt>Scholarship</dt><dd>Taiwan Ministry of Education, full</dd></div>
+            <div><dt>Research funding</dt><dd>NSTC College Student Research Project, awarded to me individually</dd></div>
+            <div><dt>Looking for</dt><dd>A research-based Master's in condition monitoring and predictive maintenance</dd></div>
+          </dl>
+        </div>
+      </div>
+      <ul class="stickers" aria-label="Highlights">
+        <li class="st"><b class="sm">4.27/4.30</b><span>cumulative GPA</span></li>
+        <li class="st"><b class="sm">95.59%</b><span>average score</span></li>
+        <li class="st"><b>1st</b><span>of 22 international students in my department</span></li>
+        <li class="st"><b>7.5</b><span>IELTS Academic, 1 Nov 2026</span></li>
+        <li class="st"><b>MOE</b><span>full scholarship, Taiwan</span></li>
+        <li class="st"><b>1</b><span>paper submitted</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.projects{background:#E9E2EF;border-block:2px solid var(--ink)}
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;margin:40px 0 0;padding:0}
+.loop li{padding:18px;border:2px solid var(--ink);border-radius:26px;background:var(--paper)}
+.loop li:nth-child(even){background:var(--mint)}
+.loop .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--mint2);font:600 13px/1 var(--sans)}
+.loop h3{margin-top:12px;font-size:1.5rem;line-height:1}
+.loop p{margin-top:6px;font-size:15px;line-height:1.45}
+.work{display:grid;margin-top:44px;border:2px solid var(--ink);border-radius:36px;overflow:clip;box-shadow:9px 9px 0 var(--ink)}
+.wa{background:var(--lav);--dot:var(--mintdeep)}
+.wb{background:var(--mint);--dot:var(--lavdeep)}
+.work-art{margin:0;padding:20px;color:var(--lav);background-color:var(--ink);background-image:radial-gradient(rgba(169,155,196,.28) 1.6px,transparent 1.8px);background-size:24px 24px}
+.work-art .stick{position:sticky;top:96px}
+.work-art canvas{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.work-art figcaption{margin-top:10px;font-size:13px;line-height:1.4;color:var(--lav)}
+.work-body{padding:28px 24px 32px}
+.work .top-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.work .num{font:italic 500 1.6rem/1 var(--serif)}
+.status{display:inline-flex;align-items:center;gap:8px;padding:3px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--bg);font-size:13px;font-weight:700}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--mintdeep);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(47,107,58,.2)}}
+.work h3{margin-top:14px;font-size:clamp(1.8rem,4.4vw,2.5rem);line-height:1.04}
+.work .lead{margin-top:12px;max-width:30em;font-family:var(--serif);font-size:1.2rem;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:20px 0 0;padding:0}
+.chips li{padding:4px 13px;border:1.5px solid var(--ink);border-radius:18px;background:rgba(255,255,255,.62);font-size:14px;line-height:1.4}
+.chips b{font-weight:700}
+.points{list-style:none;margin:20px 0 0;padding:0}
+.points li{position:relative;padding:8px 0 8px 24px}
+.points li::before{content:"";position:absolute;left:0;top:1.1em;width:11px;height:11px;border-radius:50%;background:var(--dot);box-shadow:0 0 0 2px var(--ink)}
+.points strong{font-weight:700}
+.tags{margin-top:16px;font-family:var(--hand);font-weight:700;font-size:1.45rem;line-height:1.2;color:var(--lavdeep)}
+@media (min-width:900px){.work{grid-template-columns:5fr 7fr}.wb{grid-template-columns:7fr 5fr}.wb .work-art{order:2}.work-body{padding:40px 40px 44px}.work-art{padding:28px}}
+@media (max-width:860px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.loop{grid-template-columns:1fr}}
+</style>
+<section id="projects" class="sec projects">
+  <div class="wrap">
+    <h2>Tried, learned, <em>applied.</em></h2>
+    <p class="h-note hand">(both projects are ongoing)</p>
+    <p class="guide">Both projects ask the same question: what condition is this machine in? One answers it from vehicle data, the other from motor current. Each is written the same way: what I tried, what I found, what I learned, what I applied, and what is next. I include the results that did not work.</p>
+    <ol class="loop">
+      <li><span class="n">01</span><h3>Sense</h3><p>A current sensor reads the machine's motor current and an NI-DAQ records it. Our own low-cost DAQ prototype already works on a bearing machine.</p></li>
+      <li><span class="n">02</span><h3>Record</h3><p>I help collect vehicle data over OBD and SAE J1939.</p></li>
+      <li><span class="n">03</span><h3>Decompose</h3><p>Empirical mode decomposition splits each machine cycle into frequency bands.</p></li>
+      <li><span class="n">04</span><h3>Judge</h3><p>Residuals between a model and the measurements become a Health Index.</p></li>
+    </ol>
+
+    <article class="work wa">
+      <figure class="work-art"><div class="stick">
+        <canvas id="art1" role="img" aria-label="A measured line follows an expected line, then dips away from it for a short stretch. Below it, a Health Index strip falls during the same stretch."></canvas>
+        <figcaption>Illustration. Synthetic data, not project data.</figcaption>
+      </div></figure>
+      <div class="work-body">
+        <div class="top-row"><span class="num">01</span><span class="status">In progress</span></div>
+        <h3>Engine health monitoring from SAE J1939 data</h3>
+        <p class="lead">Model how engine temperatures should behave. Study where the measurements disagree. Turn that into a Health Index.</p>
+        <ol class="wf" aria-label="Engine health assessment workflow">
+          <li><b>SAE J1939 data</b><span>DAF CF430 engine data</span></li>
+          <li><b>Parameter selection</b><span>ECT and IMT, with three criteria from my supervisor</span></li>
+          <li><b>Physics-informed regression</b><span>Baseline modelling and residual calculation</span></li>
+          <li><b>Health Index</b><span>Residual-based indicators, weighted combination</span></li>
+          <li><b>Decision algorithm</b><span>Abnormal behaviour assessment</span></li>
+        </ol>
+        <p class="wf-cap">An illustration of the method described in this card. It does not mean that every stage has been validated.</p>
+        <ul class="chips">
+          <li><b>Year</b> Nov 2025 &ndash; Feb 2027</li>
+          <li><b>Context</b> Final Year Project, Kun Shan University with STUST</li>
+          <li><b>Data</b> Real vehicle data from SwiSYS</li>
+          <li><b>Role</b> Team lead in the initial semester, coordinating weekly joint meetings with the collaborating laboratory</li>
+        </ul>
+        <dl class="rec">
+          <div><dt>what I tried</dt><dd><ul class="points"><li>Chose engine coolant temperature (ECT) and intake manifold temperature (IMT) as the monitored parameters, using three physics-informed criteria recommended by my supervisor.</li><li>Fitted physics-informed grey-box regression baselines for ECT and IMT from the J1939 signals, with Newey-West HAC standard errors.</li><li>Studied the ECT and IMT residuals together, instead of using fixed thresholds.</li><li>Developed and implemented the mathematical framework for the ECT and IMT health indicators, and combined them into one Health Index with a weighted formulation. This is my part of the group work, and it is complete.</li><li>Designed and implemented the decision logic that tells abnormal engine behaviour from normal operating variation.</li><li>Took part in data collection: OBD at STUST (Feb 2026), and live J1939 at SwiSYS and a partner garage (Aug 2026).</li></ul></dd></div>
+          <div><dt>what I found</dt><dd><ul class="points"><li>The linear baselines explain part of the variance: R&sup2; 0.31 for ECT and 0.44 for IMT.</li><li>ECT and IMT showed negative residuals at the same time, for about 3.6 minutes. I tested the link between the two signals with a circular-shift test. This is exploratory, and I have not confirmed a physical cause.</li><li>The Health Index fell to about 37.7 during one abnormal event, against about 76&ndash;78 outside it. I have not confirmed it as a mechanical fault.</li></ul></dd></div>
+          <div><dt>what I learned</dt><dd><ul class="points"><li>A dip in the Health Index is a flag, not a diagnosis. Without independently confirmed fault data, I cannot say what caused it.</li><li>Judging health from residuals depends on the baseline. Mine explain only part of the variance, so some of each residual is model error.</li></ul></dd></div>
+          <div><dt>what I applied</dt><dd><ul class="points"><li>Regression with HAC standard errors, residual analysis, Health Index logic, and interpreting abnormal behaviour.</li><li>Real data from a DAF CF430 heavy-duty vehicle, over OBD and SAE J1939.</li><li>Presented the grey-box approach at ICICE 2026 (see Research below).</li></ul></dd></div>
+          <div><dt>limits and next</dt><dd><ul class="points"><li>One vehicle, a limited dataset, an engine that stayed warm, and no independently confirmed fault data.</li><li>The Health Index and decision logic are complete. The project runs to January 2027.</li></ul></dd></div>
+        </dl>
+        <p class="tags">health index &middot; residual analysis &middot; grey-box modelling &middot; CAN bus</p>
+      </div>
+    </article>
+
+    <article class="work wb">
+      <figure class="work-art"><div class="stick">
+        <canvas id="art2" role="img" aria-label="Four stacked traces. A raw signal on top, and below it the same signal split into a low band, a mid band and a high band."></canvas>
+        <figcaption>Illustration. A synthetic signal split into three bands. Not project data.</figcaption>
+      </div></figure>
+      <div class="work-body">
+        <div class="top-row"><span class="num">02</span><span class="status">In progress</span></div>
+        <h3>Motor current signature analysis for injection moulding machines</h3>
+        <div class="fund">
+          <p class="fund-big">NSTC research funding.</p>
+          <p>Individually awarded an NSTC College Student Research Project grant to conduct research on motor-current-based lubrication condition monitoring.</p>
+          <p>It is a team project. I lead the team of three and carry out the analysis myself. I designed the NI-DAQ circuit and wrote the Python acquisition code, and data acquisition is shared with my teammates.</p>
+        </div>
+        <p class="lead">Does the motor current show the lubrication condition of the toggle clamp? We record repeated clamp and unclamp cycles under five lubrication conditions.</p>
+        <ul class="flow" aria-label="How the analysis flows"><li>Toggle clamp cycles</li><li>Motor current (NI-DAQ)</li><li>EMD, time and frequency features</li><li>PCA and shock response (next)</li></ul>
+        <ul class="chips">
+          <li><b>Year</b> Jul 2026 &ndash; Feb 2027</li>
+          <li><b>Context</b> NSTC-funded research with a lab at Feng Chia University</li>
+          <li><b>Machine</b> Plastic injection moulding machine, toggle clamp</li>
+          <li><b>Role</b> Team lead of three</li>
+        </ul>
+        <h4 class="sub"><span>1</span>Custom DAQ development</h4>
+        <dl class="rec">
+          <div><dt>status</dt><dd><ul class="points"><li><strong>Circuit design. Completed.</strong> I designed the customised DAQ circuit and PCB in EasyEDA, from component datasheets, around a MAX1167 16-bit ADC (SPI), a Raspberry Pi 5 and a current sensor.</li><li><strong>Prototype. Completed.</strong> The team soldered the circuit on perfboard and successfully demonstrated data acquisition on a bearing machine.</li><li><strong>Injection moulding version. Under development.</strong> It needs an additional biasing and signal-conditioning circuit. Its requirements will be finalised after the NI-DAQ evaluation.</li></ul><div class="evid"><figure><div class="shot"><video muted loop playsinline preload="metadata" poster="daq-poster.jpg" aria-label="A Raspberry Pi 5 with a cooling fan and a ribbon cable, mounted on a soldered perfboard next to a small green circuit board, filmed on a wooden table."><source src="daq-prototype.mp4" type="video/mp4"></video><button class="pp" type="button" aria-label="Pause video">Pause</button></div><figcaption>The assembled perfboard prototype of the custom DAQ. The clip shows the hardware only, not the bearing machine test.</figcaption></figure><figure><img src="daq-schematic.jpg" width="982" height="653" loading="lazy" alt="EasyEDA schematic: a MAX1167BEEE+T ADC connected to a Raspberry Pi 40-pin header, with an input network of resistors and capacitors."><figcaption>The EasyEDA schematic of the custom DAQ. This is the design, not a photograph.</figcaption></figure></div></dd></div>
+        </dl>
+
+        <h4 class="sub"><span>2</span>Experimental setup and data acquisition</h4>
+        <dl class="rec">
+          <div><dt>NI-DAQ setup</dt><dd><ul class="points"><li>An NI-DAQ 9221 with a current transformer, sampling at 10 kHz.</li><li>Repeated clamp and unclamp cycles under five lubrication conditions: not lubricated, 1A, 1B, 2A and 2B.</li><li>I designed the NI-DAQ signal circuit as a PCB: a current sensor, a signal-conditioning filter and a trigger-voltage input.</li><li>I wrote the Python multithreaded acquisition code. Running the acquisition is shared with my teammates.</li><li><strong>NI-DAQ evaluation. Ongoing.</strong> We are evaluating the feasibility of motor-current-based lubrication monitoring with this setup.</li></ul></dd></div>
+        </dl>
+
+        <h4 class="sub"><span>3</span>Signal processing and findings</h4>
+        <table class="an">
+          <thead><tr><th scope="col">Analysis</th><th scope="col">Techniques</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Time domain</th><td>RMS, kurtosis, skewness, crest factor</td><td>Done. No clear trend.</td></tr>
+            <tr><th scope="row">Frequency domain</th><td>Frequency analysis (FFT)</td><td>Done. No useful information.</td></tr>
+            <tr><th scope="row">Decomposition</th><td>Cycle-level EMD with PyEMD: six IMFs, read in three bands (2&ndash;20, 20&ndash;100, 100&ndash;500 Hz)</td><td>Ongoing. No result yet.</td></tr>
+            <tr><th scope="row">Further investigation</th><td>PCA and shock response analysis</td><td>Ongoing. Not applied yet.</td></tr>
+          </tbody>
+        </table>
+        <dl class="rec">
+          <div><dt>what I found</dt><dd><ul class="points"><li>RMS, kurtosis, skewness and crest factor show no clear trend. Frequency-domain analysis has not shown useful information either.</li><li>No result from the EMD bands yet. IMF characteristics, band energy, amplitude, clamping versus unclamping and repeatability are still being studied.</li></ul></dd></div>
+          <div><dt>what I learned</dt><dd><ul class="points"><li>Neither time-domain nor frequency-domain analysis has shown useful information about lubrication so far. That moves the work to PCA and shock response.</li><li>A difference in frequency does not prove a lubrication fault. The hard part is tying each signal result to what the clamp physically does.</li><li>We are evaluating the feasibility of motor-current-based lubrication monitoring with an established NI-DAQ setup, while developing a customised, low-cost DAQ platform. We will finalise its signal-conditioning requirements after that evaluation.</li></ul></dd></div>
+          <div><dt>what I applied</dt><dd><ul class="points"><li>Python and PyEMD for the signal analysis, which I carry out myself.</li><li>Leading the team of three: planning, coordination, meetings and reporting, under faculty supervision.</li></ul></dd></div>
+          <div><dt>what is next</dt><dd><ul class="points"><li>PCA and shock response analysis.</li><li>Finalise the extra biasing and signal-conditioning circuit that our DAQ needs for the injection moulding machine, after the NI-DAQ evaluation.</li></ul></dd></div>
+        </dl>
+        <p class="tags">embedded sensing &middot; PCB &middot; EMD &middot; condition monitoring</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+.ticket{display:grid;margin-top:40px;background:var(--paper);border:2px solid var(--ink);border-radius:30px;box-shadow:9px 9px 0 var(--mint2),9px 9px 0 2px var(--ink);overflow:hidden}
+.t-main{padding:30px 26px}
+.t-main .lab{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.t-main h3{margin-top:12px;font-size:clamp(1.6rem,3.6vw,2.3rem);line-height:1.1}
+.t-main .by{margin-top:14px;color:var(--muted)}
+.t-main .about-paper{margin-top:14px;max-width:34em}
+.t-stub{position:relative;padding:26px;background:var(--lav);border-top:2px dashed var(--ink)}
+.t-stub dl{margin:0}
+.t-stub dt{font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.t-stub dd{margin:0 0 12px;font-family:var(--serif);font-size:1.25rem;line-height:1.2;font-weight:500}
+.stamp{display:inline-block;margin-top:6px;padding:8px 14px;border:3px double var(--mintdeep);border-radius:12px;color:var(--mintdeep);font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;line-height:1.25;text-align:center;background:rgba(220,231,204,.6)}
+@media (min-width:900px){.ticket{grid-template-columns:1fr 290px}.t-main{padding:40px}.t-stub{border-top:0;border-left:2px dashed var(--ink);padding:36px 28px}}
+</style>
+<section id="interests" class="sec interests">
+  <div class="wrap">
+    <svg class="fl hs g sway" viewBox="0 0 160 130" aria-hidden="true" focusable="false"><use href="#f-pair"/></svg>
+    <div class="int-grid">
+      <div>
+        <h2>What I want to <em>work on.</em></h2>
+        <p class="lead">My interests are in practical machine condition monitoring. I want to join sensing, signal processing and data-driven analysis.</p>
+      </div>
+      <ul class="int-list">
+        <li>Embedded sensing and data acquisition</li>
+        <li>Signal processing for industrial condition monitoring</li>
+        <li>Health indicator development and evaluation</li>
+        <li>Predictive maintenance and machine diagnostics</li>
+        <li>Low-cost monitoring for industrial equipment</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="research" class="sec">
+  <div class="wrap">
+    <svg class="fl hs g sway" viewBox="0 0 160 130" aria-hidden="true" focusable="false"><use href="#f-pair"/></svg>
+    <h2>Publications and <em>conference presentations.</em></h2>
+    <p class="h-note hand">(one talk given, no paper published yet)</p>
+    <article class="ticket">
+      <div class="t-main">
+        <p class="lab">Conference talk</p>
+        <h3>A Grey-box physics-informed approach to engine condition monitoring using SAE J1939 CANbus data</h3>
+        <p class="by">Jayashree Perumal (first author), Siyabonga Tfumbatsa, Pei-Hua (Paul) Chang</p>
+        <p class="about-paper">The paper applies a grey-box, physics-informed model to engine condition monitoring. It uses SAE J1939 CAN bus data from a heavy-duty vehicle.</p>
+      </div>
+      <div class="t-stub">
+        <dl>
+          <dt>Event</dt><dd>ICICE 2026, Japan</dd>
+          <dt>Full name</dt><dd>International Conference on Innovation, Communication and Engineering</dd>
+          <dt>Presented</dt><dd>Online talk, 4 Nov 2026, together with a teammate.</dd>
+          <dt>Author position</dt><dd>First author</dd>
+          <dt>Abstract</dt><dd>Accepted</dd>
+          <dt>Full paper</dt><dd>Submitted. Not yet published.</dd>
+          <dt>Proceedings or DOI</dt><dd>None yet</dd>
+        </dl>
+        <span class="stamp">Talk<br>given</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+.shop{background:var(--bg)}
+.shop-intro{margin-top:16px;max-width:30em;font-family:var(--serif);font-size:1.25rem;line-height:1.45}
+.reel{display:grid;gap:44px;margin:54px 0 0;padding:0;list-style:none}
+.card{position:relative;margin:0;padding:12px 12px 20px;background:var(--paper);border:2px solid var(--ink);border-radius:26px;box-shadow:8px 8px 0 var(--lav2),8px 8px 0 2px var(--ink)}
+.card::before{content:"";position:absolute;z-index:2;top:-14px;left:50%;width:88px;height:26px;margin-left:-44px;background:rgba(220,231,204,.88);border:1.5px solid var(--ink);border-radius:4px}
+.reel li:nth-child(2) .card::before{background:rgba(169,155,196,.85)}
+.shot{position:relative;aspect-ratio:4/5;overflow:hidden;border:2px solid var(--ink);border-radius:16px;background:var(--lav)}
+.shot video,.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.pp{position:absolute;right:10px;bottom:10px;min-height:36px;padding:4px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--bg);color:var(--ink);font:700 13px/1 var(--sans);cursor:pointer}
+.pp:hover{background:var(--mint)}
+.card .k{margin-top:16px;font:700 1.7rem/1 var(--hand);color:var(--lavdeep)}
+.card h3{margin-top:4px;font-size:1.7rem;line-height:1.05}
+.card .cap{margin-top:8px;font-size:16px;line-height:1.5}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.flow li{padding:3px 12px;border:1.5px solid var(--ink);border-radius:16px;background:var(--mint);font-size:14px;font-weight:600;line-height:1.4}
+.flow li+li::before{content:"\2192";display:inline-block;margin-right:8px;font-weight:700}
+.shop-note{margin-top:34px;font-size:15px;color:var(--muted)}
+@media (min-width:760px){.reel{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;align-items:start}}
+</style>
+<section id="coursework" class="sec">
+  <div class="wrap">
+    <h2>Coursework <em>behind it.</em></h2>
+    <p class="h-note hand">(from my KSU transcript)</p>
+    <p class="guide">A selection of the courses closest to my research. Titles and letter grades are as on my transcript, signed 13 Nov 2026. This semester's courses are not on it yet. The full transcript is available on request.</p>
+    <div class="skill-grid cw">
+      <div class="sk"><h3>signals and mathematics</h3><ul><li>Mechanical Signal Analysis <small>A+</small></li><li>Numerical Methods and Lab <small>A+</small></li><li>Engineering Mathematics I <small>A+</small></li><li>Engineering Mathematics II <small>A+</small></li></ul></div>
+      <div class="sk"><h3>electronics and hardware</h3><ul><li>Electric Circuits <small>A+</small></li><li>Electronics I <small>A+</small></li><li>Electronics II <small>A</small></li><li>Electric Machinery <small>A+</small></li><li>Power Electronics <small>A+</small></li><li>PLC <small>A+</small></li></ul></div>
+      <div class="sk"><h3>control and programming</h3><ul><li>Introduction to Automatic Control <small>A+</small></li><li>Computer Programming <small>A+</small></li></ul></div>
+      <div class="sk"><h3>machines and manufacturing</h3><ul><li>Introduction to Plastic Injection Molding <small>A+</small></li></ul></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="workshop" class="sec shop">
+  <div class="wrap">
+    <svg class="fl hs g sway" viewBox="0 0 160 130" aria-hidden="true" focusable="false"><use href="#f-pair"/></svg>
+    <h2>Manufacturing and <em>engineering practice.</em></h2>
+    <p class="h-note hand">(short clips, filmed on my phone)</p>
+    <p class="shop-intro">Pieces from our machining classes: design, machining and software. The CNC plate is my individual work.</p>
+    <ul class="reel">
+      <li>
+        <figure class="card">
+          <div class="shot">
+            <video muted loop playsinline preload="metadata" poster="lathe-poster.jpg" aria-label="A clear acrylic block with stepped cuts, turned on a yellow table so each side shows.">
+              <source src="lathe.mp4" type="video/mp4">
+            </video>
+            <button class="pp" type="button" aria-label="Pause video">Pause</button>
+          </div>
+          <p class="k">lathe class</p>
+          <h3>Designed, then machined.</h3>
+          <p class="cap">From our lathe machine class. We designed it and machined it precisely.</p>
+        </figure>
+      </li>
+      <li>
+        <figure class="card">
+          <div class="shot">
+            <video muted loop playsinline preload="metadata" poster="millturn-poster.jpg" aria-label="A stack of turned aluminium rings standing on a clear acrylic base.">
+              <source src="millturn.mp4" type="video/mp4">
+            </video>
+            <button class="pp" type="button" aria-label="Pause video">Pause</button>
+          </div>
+          <p class="k">team work</p>
+          <h3>Milling and lathe.</h3>
+          <p class="cap">Milling and turning, done as a team. It was all about accuracy.</p>
+        </figure>
+      </li>
+      <li>
+        <figure class="card">
+          <div class="shot">
+            <img src="cnc-acrylic.jpg" width="900" height="1600" loading="lazy" alt="A hand holding a clear acrylic plate with two machined pockets and a raised outline.">
+          </div>
+          <p class="k">CNC</p>
+          <h3>Drawn, programmed, cut.</h3>
+          <dl class="prac">
+            <div><dt>Design</dt><dd>I modelled the plate in SolidWorks.</dd></div>
+            <div><dt>Manufacturing</dt><dd>I set up the machining operations and cut it on a CNC machine.</dd></div>
+            <div><dt>Software</dt><dd>SolidWorks, GibbsCAM</dd></div>
+            <div><dt>Result</dt><dd>A clear acrylic plate with two machined pockets and a raised outline.</dd></div>
+          </dl>
+        </figure>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.dark{position:relative;background:var(--ink);color:var(--bg);padding-block:96px 90px;margin-top:40px}
+.wave{position:absolute;left:0;top:-39px;width:100%;height:40px;display:block}
+.dark h2{font-size:clamp(2.8rem,9vw,6rem);line-height:.95;letter-spacing:-0.035em;color:var(--bg)}
+.dark h2 em{font-weight:500;color:var(--sun)}
+.dark .h-note{color:var(--lav2)}
+.tl{list-style:none;margin:44px 0 0;padding:0}
+.tl>li{position:relative;display:grid;gap:10px;padding:30px 0 30px 34px;border-left:2px dashed var(--lav2)}
+.tl>li::before{content:"";position:absolute;left:-11px;top:38px;width:20px;height:20px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px var(--ink),0 0 0 6px var(--sun)}
+.tl .when{font:italic 500 clamp(1.5rem,4vw,2.2rem)/1.1 var(--serif);color:var(--lav2)}
+.tl h3{font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.1;color:var(--bg)}
+.tl .where{margin-top:4px;color:var(--lav)}
+.tl ul{list-style:none;margin:12px 0 0;padding:0}
+.tl ul li{position:relative;padding:5px 0 5px 22px}
+.tl ul li::before{content:"";position:absolute;left:0;top:1em;width:9px;height:9px;border-radius:50%;background:var(--sun)}
+@media (min-width:900px){.tl>li{grid-template-columns:240px minmax(0,1fr);gap:40px}}
+</style>
+<section id="experience" class="dark">
+  <svg class="wave" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C180 46 360-6 540 20S900 46 1080 20 1300 2 1440 22V40H0Z" fill="#2A2340"/></svg>
+  <div class="wrap">
+    <h2>Teaching and <em>leadership.</em></h2>
+    <p class="h-note hand">(teaching and leading)</p>
+    <ol class="tl">
+      <li>
+        <p class="when">Oct 2026 &ndash; Jan 2027</p>
+        <div>
+          <h3>Teaching Assistant, Calculus</h3>
+          <p class="where">Kun Shan University, Taiwan</p>
+          <ul>
+            <li><strong>Support.</strong> After-class tutoring and midterm grading support.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <p class="when">Feb &ndash; Jun 2025</p>
+        <div>
+          <h3>Teaching Assistant, Basics of Electronics</h3>
+          <p class="where">Kun Shan University, Taiwan</p>
+          <ul>
+            <li><strong>Sessions.</strong> Ran self-study sessions for the course.</li>
+            <li><strong>Seminar.</strong> Gave a 2-hour seminar on Thevenin's theorem.</li>
+            <li><strong>Exams.</strong> Helped the professor prepare the midterm and final exam papers.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <p class="when">Sep 2025 &ndash; present</p>
+        <div>
+          <h3>Class Vice President</h3>
+          <p class="where">Kun Shan University, Taiwan</p>
+          <ul>
+            <li><strong>Activities.</strong> Helped the class organise end-of-semester activities.</li>
+            <li><strong>Representation.</strong> Attended a student representative conference.</li>
+            <li><strong>Meetings.</strong> Helped the class teacher arrange class meetings and pass on information.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <p class="when">Oct 2023 &ndash; Jun 2024</p>
+        <div>
+          <h3>Class Secretary</h3>
+          <p class="where">Kun Shan University, Taiwan</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.skill-grid{display:grid;gap:22px;margin-top:40px}
+.sk{padding:24px;background:var(--paper);border:2px solid var(--ink);border-radius:30px;box-shadow:6px 6px 0 var(--ink)}
+.sk:nth-child(2){background:var(--mint)}
+.sk:nth-child(3){background:var(--lav)}
+.sk h3{font:700 2rem/1 var(--hand);letter-spacing:0;color:var(--lavdeep)}
+.sk:nth-child(2) h3{color:var(--mintdeep)}
+.sk ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:14px 0 0;padding:0}
+.sk li{padding:3px 14px;border:1.5px solid var(--ink);border-radius:20px;background:rgba(255,255,255,.7);font-weight:500;line-height:1.5}
+.sk li small{margin-left:8px;font-size:.78em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mintdeep)}
+.sk li.long{border-radius:18px}
+.sk li small.note{display:block;margin:0;font-size:.82em;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink)}
+@media (min-width:760px){.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="skills" class="sec">
+  <div class="wrap">
+    <svg class="fl hs g sway" viewBox="0 0 160 130" aria-hidden="true" focusable="false"><use href="#f-pair"/></svg>
+    <h2>My <em>toolbox.</em></h2>
+    <div class="skill-grid">
+      <div class="sk"><h3>programming and data analysis</h3><ul><li>Python</li><li>Multithreaded data acquisition (Python)</li><li>PyEMD</li><li>Regression with HAC standard errors</li><li>Residual analysis</li></ul></div>
+      <div class="sk"><h3>signal processing</h3><ul><li>Time-domain features</li><li>Frequency-domain analysis (FFT)</li><li>Empirical mode decomposition</li><li>Grey-box (physics-informed) modelling</li><li>Health index and decision logic</li><li>PCA and shock response <small>In progress</small></li></ul></div>
+      <div class="sk"><h3>hardware and instrumentation</h3><ul><li>PCB design in EasyEDA <small>Applied</small></li><li>Hardware wiring <small>Applied</small></li><li class="long">ADC integration (MAX1167) <small class="note">Perfboard prototype tested on a bearing machine</small></li><li>NI-DAQ circuit design</li><li>OBD data acquisition <small>Applied</small></li><li>SAE J1939 <small>Applied</small></li><li>Raspberry Pi 5 <small>Beginner</small></li></ul></div>
+      <div class="sk"><h3>mechanical engineering</h3><ul><li>SolidWorks</li><li>GibbsCAM</li><li>CNC machining</li><li>CAD/CAM</li><li>Control systems</li><li>Plastic injection moulding</li></ul></div>
+      <div class="sk"><h3>languages</h3><ul><li>Tamil</li><li>English &middot; IELTS 7.5 (1 Nov 2026)</li><li>Chinese</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--mint);border-top:2px solid var(--ink);padding-block:90px 80px;overflow:hidden}
+.contact h2{font-size:clamp(3.6rem,17vw,10rem);line-height:.85;letter-spacing:-0.045em;font-weight:700}
+.contact h2 em{font-weight:500;color:var(--lavdeep)}
+.contact .sub{margin-top:26px;max-width:26em;font-family:var(--serif);font-size:1.45rem;line-height:1.4}
+.contact-grid{display:grid;gap:40px}
+.bubble{position:relative;display:none;place-items:center;justify-self:center;width:min(100%,340px);aspect-ratio:1;border:2px solid var(--ink);border-radius:50%;background:var(--lav2);box-shadow:10px 10px 0 var(--ink)}
+.bubble::before{content:"";position:absolute;right:-26px;top:22px;width:84px;height:84px;border-radius:50%;background:var(--mint2);border:2px solid var(--ink)}
+.bubble::after{content:"";position:absolute;left:-18px;bottom:30px;width:52px;height:52px;border-radius:50%;background:var(--ink)}
+.bubble span{font:700 3.6rem/.95 var(--hand);text-align:center}
+@media (min-width:900px){.contact-grid{grid-template-columns:1.2fr .8fr;align-items:center}.bubble{display:grid}}
+.crows{display:grid;gap:12px;margin:34px 0 0;max-width:620px}
+.crow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:12px 24px;background:var(--paper);border:2px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--ink)}
+.crow dt{width:84px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.crow dd{margin:0;min-width:0}
+.crow dd a{font-weight:600;color:var(--lavdeep);text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.crow dd a:hover{color:var(--ink)}
+.todo{display:inline-block;padding:0 12px;border:1.5px dashed var(--ink);border-radius:999px;color:var(--muted);background:var(--bg)}
+@media (max-width:480px){.crow{border-radius:26px}}
+</style>
+<section id="contact" class="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Say <em>hello.</em></h2>
+      <p class="sub">Write to me about research positions or Master's supervision. My CV is a PDF you can download here.</p>
+      <dl class="crows">
+        <div class="crow"><dt>Email</dt><dd><a href="mailto:jayashreetnschool@gmail.com">jayashreetnschool@gmail.com</a></dd></div>
+        <div class="crow"><dt>CV</dt><dd><a href="Jayashree_Perumal_CV.pdf" download>Download my CV (PDF)</a></dd></div>
+        <div class="crow"><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/jayashree-perumal-703564397/" rel="noopener">linkedin.com/in/jayashree-perumal-703564397</a></dd></div>
+        <div class="crow"><dt>Based in</dt><dd>Tainan, Taiwan</dd></div>
+      </dl>
+    </div>
+    <div class="bubble" aria-hidden="true"><span>let's<br>talk<br>signals</span></div>
+    <svg class="fl fl-contact g sway" viewBox="0 0 360 400" aria-hidden="true" focusable="false"><use href="#f-bouquet"/></svg>
+  </div>
+</section>
+</main>
+
+<style>
+.foot{background:var(--ink);color:var(--bg);padding-block:28px;font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+.foot a{color:var(--mint2);font-weight:600}
+</style>
+<footer class="foot">
+  <div class="wrap"><a href="#top">Back to top &uarr;</a><span>Illustrations on this page use synthetic data. Last updated December 2026.</span></div>
+</footer>
+
+<script>
+(function () {
+  var INK = '#2A2340', BG = '#F4EFE3', LAV = '#DDD3EE', LAV2 = '#A99BC4', MINT = '#DCE7CC', MINT2 = '#B3C99E';
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function fit(cv) {
+    var r = cv.getBoundingClientRect();
+    var w = Math.round(r.width), h = Math.round(r.height);
+    if (!w || !h) return null;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (cv.width !== w * dpr || cv.height !== h * dpr) { cv.width = w * dpr; cv.height = h * dpr; }
+    var ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    return { ctx: ctx, w: w, h: h };
+  }
+  function watch(cv, fn) {
+    fn();
+    if (window.ResizeObserver) new ResizeObserver(fn).observe(cv); else window.addEventListener('resize', fn);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fn);
+  }
+
+  /* Hero ribbons */
+  var flow = document.getElementById('flow');
+  if (flow && flow.getContext) {
+    var layers = [
+      { c: LAV, y: .06, a: 20, f: 1.1, s: .35 }, { c: MINT, y: .26, a: 24, f: 1.5, s: -.28 },
+      { c: LAV2, y: .46, a: 22, f: 1.9, s: .42 }, { c: '#EBC12F', y: .66, a: 26, f: 1.3, s: -.33 },
+      { c: MINT2, y: .86, a: 18, f: 2.2, s: .3 }
+    ];
+    var t0 = 0, px = 0, pxT = 0, visible = true, raf = 0;
+    function drawFlow(t) {
+      var f = fit(flow); if (!f) return;
+      var ctx = f.ctx, w = f.w, h = f.h, band = Math.min(h * .36, 230), top = h - band;
+      layers.forEach(function (L, i) {
+        var base = top + L.y * band, p = new Path2D();
+        for (var x = 0; x <= w + 6; x += 6) {
+          var u = x / w * Math.PI * 2 * L.f;
+          var y = base + L.a * Math.sin(u + t * L.s + i * 1.7) + L.a * .45 * Math.sin(u * 2.1 - t * L.s * 1.4 + px * 1.6);
+          if (x === 0) p.moveTo(x, y); else p.lineTo(x, y);
+        }
+        var q = new Path2D(p); q.lineTo(w + 6, h); q.lineTo(0, h); q.closePath();
+        ctx.fillStyle = L.c; ctx.fill(q);
+        ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke(p);
+      });
+    }
+    function loop(ts) {
+      raf = 0;
+      if (!t0) t0 = ts;
+      px += (pxT - px) * .05;
+      drawFlow((ts - t0) / 1000);
+      if (visible) raf = requestAnimationFrame(loop);
+    }
+    if (still) {
+      drawFlow(0);
+      window.addEventListener('resize', function () { drawFlow(0); });
+    } else {
+      drawFlow(0);
+      raf = requestAnimationFrame(loop);
+      if (window.IntersectionObserver) new IntersectionObserver(function (e) {
+        visible = e[0].isIntersecting;
+        if (visible && !raf) raf = requestAnimationFrame(loop);
+      }).observe(flow);
+      flow.parentNode.addEventListener('pointermove', function (e) { pxT = e.clientX / window.innerWidth - .5; });
+    }
+  }
+
+  /* Art 1: expected vs measured, and a Health Index strip */
+  var a1 = document.getElementById('art1');
+  if (a1 && a1.getContext) watch(a1, function () {
+    var f = fit(a1); if (!f) return;
+    var ctx = f.ctx, w = f.w, h = f.h, pad = 16, N = 220, seed = 11;
+    function rnd() { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
+    var topH = h * .6, stripY = h * .72, stripH = h * .2;
+    var ex = [], me = [], hi = [];
+    for (var i = 0; i < N; i++) {
+      var t = i / (N - 1);
+      var e = .52 + .17 * Math.sin(t * 2 * Math.PI * 1.3 + .5) + .07 * Math.sin(t * 2 * Math.PI * 3.1);
+      var dip = -.22 * Math.exp(-Math.pow((t - .66) / .05, 2));
+      ex.push(e); me.push(e + (rnd() - .5) * .03 + dip);
+      hi.push(1 - Math.min(Math.abs(me[i] - e) * 3.6, .62));
+    }
+    function X(i) { return pad + (w - 2 * pad) * i / (N - 1); }
+    ctx.font = '600 11px "Bricolage Grotesque", Arial, sans-serif';
+    ctx.fillStyle = LAV; ctx.textBaseline = 'top';
+    ctx.fillText('EXPECTED VS MEASURED', pad, 6);
+    function Y(v) { return 28 + (1 - v) * (topH - 28); }
+    ctx.beginPath();
+    for (i = 0; i < N; i++) { var x = X(i), y = Y(ex[i]); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
+    for (i = N - 1; i >= 0; i--) ctx.lineTo(X(i), Y(me[i]));
+    ctx.closePath(); ctx.fillStyle = 'rgba(169,155,196,.45)'; ctx.fill();
+    ctx.setLineDash([6, 5]); ctx.strokeStyle = LAV; ctx.lineWidth = 1.6; ctx.beginPath();
+    for (i = 0; i < N; i++) { x = X(i); y = Y(ex[i]); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
+    ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = MINT2; ctx.lineWidth = 2.2; ctx.lineJoin = 'round'; ctx.beginPath();
+    for (i = 0; i < N; i++) { x = X(i); y = Y(me[i]); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
+    ctx.stroke();
+    ctx.fillStyle = LAV; ctx.fillText('HEALTH INDEX', pad, stripY - 20);
+    ctx.beginPath();
+    for (i = 0; i < N; i++) { x = X(i); y = stripY + (1 - hi[i]) * stripH * 1.5; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
+    ctx.lineTo(X(N - 1), stripY + stripH + 8); ctx.lineTo(X(0), stripY + stripH + 8); ctx.closePath();
+    ctx.fillStyle = 'rgba(169,155,196,.32)'; ctx.fill();
+    ctx.strokeStyle = MINT; ctx.lineWidth = 2; ctx.beginPath();
+    for (i = 0; i < N; i++) { x = X(i); y = stripY + (1 - hi[i]) * stripH * 1.5; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
+    ctx.stroke();
+    var di = Math.round(.66 * (N - 1)), dx = X(di), dy = stripY + (1 - hi[di]) * stripH * 1.5;
+    ctx.beginPath(); ctx.arc(dx, dy, 5, 0, 7); ctx.fillStyle = MINT2; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.font = '700 20px Caveat, "Segoe Script", cursive'; ctx.fillStyle = MINT; ctx.textAlign = 'right';
+    ctx.fillText('an unusual stretch', Math.min(dx - 12, w - pad), dy - 6);
+    ctx.textAlign = 'left';
+  });
+
+  /* Art 2: a signal split into three bands */
+  var a2 = document.getElementById('art2');
+  if (a2 && a2.getContext) {
+    var N2 = 420, seed2 = 7;
+    function rnd2() { seed2 = (seed2 * 1664525 + 1013904223) % 4294967296; return seed2 / 4294967296; }
+    var raw = [], low = [], mid = [], high = [];
+    for (var i = 0; i < N2; i++) {
+      var t = i / N2;
+      var l = Math.sin(2 * Math.PI * 1.5 * t + .4) + .4 * Math.sin(2 * Math.PI * .6 * t);
+      var m = .8 * Math.sin(2 * Math.PI * 9 * t) * (.6 + .4 * Math.sin(2 * Math.PI * 2 * t));
+      var hh = (rnd2() - .5) * .9 + .3 * Math.sin(2 * Math.PI * 45 * t);
+      low.push(l); mid.push(m); high.push(hh); raw.push(l + m + hh);
+    }
+    var rawMax = 0; raw.forEach(function (v) { rawMax = Math.max(rawMax, Math.abs(v)); });
+    watch(a2, function () {
+      var f = fit(a2); if (!f) return;
+      var ctx = f.ctx, w = f.w, h = f.h, pad = 12;
+      var rows = [
+        { k: 'raw signal', d: raw, c: BG, lw: 1.4 }, { k: 'low band', d: low, c: MINT2, lw: 2.2 },
+        { k: 'mid band', d: mid, c: LAV2, lw: 1.8 }, { k: 'high band', d: high, c: MINT, lw: 1.1 }
+      ];
+      var rowH = h / rows.length, scale = rowH * .33 / rawMax;
+      ctx.textBaseline = 'top';
+      rows.forEach(function (row, ri) {
+        var y0 = ri * rowH, cy = y0 + rowH / 2 + 6;
+        if (ri) { ctx.strokeStyle = 'rgba(221,211,238,.28)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, y0 + .5); ctx.lineTo(w, y0 + .5); ctx.stroke(); }
+        ctx.font = '700 19px Caveat, "Segoe Script", cursive'; ctx.fillStyle = LAV; ctx.fillText(row.k, pad, y0 + 4);
+        ctx.strokeStyle = row.c; ctx.lineWidth = row.lw; ctx.lineJoin = 'round'; ctx.beginPath();
+        for (var j = 0; j < N2; j++) {
+          var x = pad + (w - 2 * pad) * j / (N2 - 1), y = cy - row.d[j] * scale;
+          if (j) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+        }
+        ctx.stroke();
+      });
+    });
+  }
+})();
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  Array.prototype.forEach.call(document.querySelectorAll('.shot video'), function (v) {
+    var btn = v.parentNode.querySelector('.pp');
+    var held = reduce;
+    function label() {
+      var t = v.paused ? 'Play' : 'Pause';
+      btn.textContent = t;
+      btn.setAttribute('aria-label', t + ' video');
+    }
+    btn.addEventListener('click', function () {
+      if (v.paused) { held = false; go(v); } else { held = true; v.pause(); }
+      label();
+    });
+    v.addEventListener('play', label);
+    v.addEventListener('pause', label);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { if (!held) go(v); } else { v.pause(); }
+        });
+      }, { threshold: 0.4 }).observe(v);
+    }
+    label();
+  });
+})();
+</script>
+<script>
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
+  var root = document.documentElement;
+  function $(s, c) { return (c || document).querySelector(s); }
+  function $$(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+
+  /* ---- nav: mark the section in view ---- */
+  var links = $$('.links a');
+  function mark(id) {
+    if (id === 'interests') id = 'projects';
+    links.forEach(function (a) {
+      var on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+  if (hasIO && links.length) {
+    var spy = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    $$('main > section[id]').forEach(function (s) { spy.observe(s); });
+  }
+
+  if (reduce || !hasIO) return;
+  root.classList.add('rv-on');
+
+  /* ---- reveal on scroll ---- */
+  var sel = ['#profile h2', '#profile .bio', '#profile .facts', '#profile .st',
+    '.h-note', '.shop-intro', '.sec h2', '.dark h2', '.interests .lead', '.int-list li',
+    '.loop li', '.work', '.ticket', '.reel li', '.tl li', '.sk',
+    '.contact h2', '.contact .sub', '.crow'];
+  var seen = [];
+  $$(sel.join(',')).forEach(function (el) {
+    if (seen.indexOf(el) > -1 || el.closest('.hero')) return;
+    seen.push(el);
+    el.classList.add('rv');
+  });
+  var kids = new Map();
+  seen.forEach(function (el) {
+    var arr = kids.get(el.parentNode) || [];
+    arr.push(el); kids.set(el.parentNode, arr);
+  });
+  kids.forEach(function (arr) {
+    arr.forEach(function (el, i) { el.style.setProperty('--d', Math.min(i * 0.09, 0.45).toFixed(2) + 's'); });
+  });
+  var heroDelay = { 'fl-mim': .55, 'fl-lav': .75 };
+  $$('.art .fl.g').forEach(function (el) {
+    Object.keys(heroDelay).forEach(function (k) { if (el.classList.contains(k)) el.style.setProperty('--d', heroDelay[k] + 's'); });
+  });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  $$('.rv, .fl.g').forEach(function (el) { io.observe(el); });
+
+  /* ---- gentle parallax: hero art and the flower sprigs ---- */
+  var arch = $('.hero .arch'), seal = $('.hero .seal'), dotF = $('.hero .fl-dot');
+  var mim = $('.hero .fl-mim'), lav = $('.hero .fl-lav');
+  var drift = $$('.hs, .fl-contact');
+  var driftOn = new Set();
+  if (drift.length) {
+    var dio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) driftOn.add(e.target); else driftOn.delete(e.target); });
+      queue();
+    }, { rootMargin: '10% 0px' });
+    drift.forEach(function (el) { dio.observe(el); });
+  }
+  var heroVisible = true;
+  var hero = $('.hero');
+  if (hero) new IntersectionObserver(function (es) { heroVisible = es[0].isIntersecting; queue(); }).observe(hero);
+  var pend = 0;
+  function queue() { if (!pend) pend = requestAnimationFrame(frame); }
+  function frame() {
+    pend = 0;
+    var y = window.scrollY || window.pageYOffset || 0;
+    if (heroVisible) {
+      if (arch) arch.style.translate = '0 ' + (y * 0.05).toFixed(1) + 'px';
+      if (seal) seal.style.translate = '0 ' + (-y * 0.06).toFixed(1) + 'px';
+      if (dotF) dotF.style.translate = '0 ' + (y * 0.08).toFixed(1) + 'px';
+      if (mim) mim.style.translate = '0 ' + (y * 0.1).toFixed(1) + 'px';
+      if (lav) lav.style.translate = '0 ' + (y * 0.06).toFixed(1) + 'px';
+    }
+    driftOn.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      var d = r.top + r.height / 2 - window.innerHeight / 2;
+      el.style.translate = '0 ' + clamp(-d * 0.07, -28, 28).toFixed(1) + 'px';
+    });
+  }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  queue();
+})();
+</script>
+</body>
+</html>
